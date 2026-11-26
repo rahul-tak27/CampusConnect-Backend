@@ -24,16 +24,31 @@ app.post("/signup", async (req, res) => {
   }
 });
 
-// /user API
+// /user API - find user by email
 
 app.get("/user", async (req, res) => {
   const userEmail = req.body.emailId;
 
   try {
-    const user = await User.findOne({ emailId: userEmail });
-    res.send(user);
+    const user = await User.find({ emailId: userEmail });
+
+    if (user.length === 0) {
+      res.send("user not found");
+    } else {
+      res.send(user);
+    }
   } catch (err) {
     res.status(400).send("somthing went wrong!!");
+  }
+});
+
+// /feed API - show all db user
+
+app.get("/feed", async (req, res) => {
+  try {
+    res.send(await User.find({}));
+  } catch (error) {
+    res.status(400).send("somthing went wrong");
   }
 });
 
