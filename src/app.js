@@ -10,6 +10,8 @@ const User = require("./models/user");
 
 app.use(express.json());
 
+// put dynamic data into DB /signup API
+
 app.post("/signup", async (req, res) => {
   const user = new User(req.body);
 
@@ -19,6 +21,19 @@ app.post("/signup", async (req, res) => {
     res.send("User Added Successfully !!");
   } catch (err) {
     res.status(400).send("Bad Request !");
+  }
+});
+
+// /user API
+
+app.get("/user", async (req, res) => {
+  const userEmail = req.body.emailId;
+
+  try {
+    const user = await User.findOne({ emailId: userEmail });
+    res.send(user);
+  } catch (err) {
+    res.status(400).send("somthing went wrong!!");
   }
 });
 
