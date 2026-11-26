@@ -8,22 +8,18 @@ const { connectDB } = require("./config/database");
 
 const User = require("./models/user");
 
+app.use(express.json());
+
 app.post("/signup", async (req, res) => {
-  const user = new User({
-    firstName: "Ramdyal",
-    lastName: "Tak",
-    emailId: "ramdyal2007@gmail.com",
-    password: "ramdyal@123",
-  });
+  const user = new User(req.body);
 
-  try{
-     await user.save();
+  try {
+    await user.save();
 
-     res.send("User Added Successfully !!");
-  }
-  catch(err){
+    res.send("User Added Successfully !!");
+  } catch (err) {
     res.status(400).send("Bad Request !");
-  } 
+  }
 });
 
 connectDB()
