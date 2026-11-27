@@ -52,6 +52,23 @@ app.get("/feed", async (req, res) => {
   }
 });
 
+// user delete - /delete API
+
+app.delete("/user", async (req, res) => {
+  const userId = req.body.userId;
+
+  try {
+    const user = await User.findByIdAndDelete(userId);
+
+    res.send({
+      message: "User successfully deleted",
+      data: user,
+    });
+  } catch (err) {
+    res.status(400).send("somthing went wrong");
+  }
+});
+
 connectDB()
   .then(() => {
     console.log("Database connected successfully!");
